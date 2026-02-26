@@ -1,0 +1,19 @@
+name: Python application check
+
+on: [push] # Se ejecuta cada vez que haces un "push"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # Usa una máquina virtual con Linux
+
+    steps:
+    - name: Descargar código
+      uses: actions/checkout@v4
+    
+    - name: Configurar Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+
+    - name: Ejecutar pruebas
+      run: python test_main.py
